@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "frontend",
+    "name": "UP Store",
     "slug": "frontend",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -9,14 +9,20 @@
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSPhotoLibraryUsageDescription": "Sube fotos de tus productos agrícolas",
+        "NSCameraUsageDescription": "Toma fotos de tus productos agrícolas",
+        "NSLocationWhenInUseUsageDescription": "Registra ubicaciones de entrega para tus pedidos"
+      }
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "backgroundColor": "#000"
       },
-      "edgeToEdgeEnabled": true
+      "edgeToEdgeEnabled": true,
+      "permissions": ["ACCESS_FINE_LOCATION", "ACCESS_COARSE_LOCATION", "READ_MEDIA_IMAGES"]
     },
     "web": {
       "bundler": "metro",
