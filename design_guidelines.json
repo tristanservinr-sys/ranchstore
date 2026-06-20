@@ -1,0 +1,233 @@
+{
+  "app_name": "UP Store - Marketplace Agrícola Inteligente",
+  "personality": "1 iOS-Native Clean",
+  "personality_one_liner": "Clean, high-contrast, earth-centric e-commerce experience designed for clarity in the field, with literalist structure and fluid navigation.",
+  "color": {
+    "light": {
+      "surface": "#F9F9F0",
+      "onSurface": "#1A1C18",
+      "surfaceSecondary": "#FFFFFF",
+      "onSurfaceSecondary": "#2D2F2A",
+      "surfaceTertiary": "#E8E8E0",
+      "onSurfaceTertiary": "#4A4C46",
+      "surfaceInverse": "#1A1C18",
+      "onSurfaceInverse": "#FFFFFF",
+      "brand": "#2E7D32",
+      "brandPrimary": "#2E7D32",
+      "onBrandPrimary": "#FFFFFF",
+      "brandSecondary": "#81C784",
+      "onBrandSecondary": "#003300",
+      "brandTertiary": "#E8F5E9",
+      "onBrandTertiary": "#1B5E20",
+      "success": "#388E3C",
+      "onSuccess": "#FFFFFF",
+      "warning": "#F57C00",
+      "onWarning": "#FFFFFF",
+      "error": "#D32F2F",
+      "onError": "#FFFFFF",
+      "info": "#0288D1",
+      "onInfo": "#FFFFFF",
+      "border": "#E0E0D8",
+      "borderStrong": "#C2C2B8",
+      "divider": "#E8E8E0"
+    },
+    "dark": {
+      "surface": "#121411",
+      "onSurface": "#E8EAE6",
+      "surfaceSecondary": "#1A1C18",
+      "onSurfaceSecondary": "#D1D3CE",
+      "surfaceTertiary": "#2D2F2A",
+      "onSurfaceTertiary": "#A5A7A3",
+      "surfaceInverse": "#F9F9F0",
+      "onSurfaceInverse": "#1A1C18",
+      "brand": "#2E7D32",
+      "brandPrimary": "#4CAF50",
+      "onBrandPrimary": "#003300",
+      "brandSecondary": "#2E7D32",
+      "onBrandSecondary": "#E8F5E9",
+      "brandTertiary": "#1B5E20",
+      "onBrandTertiary": "#C8E6C9",
+      "success": "#4CAF50",
+      "onSuccess": "#003300",
+      "warning": "#FFB74D",
+      "onWarning": "#422000",
+      "error": "#EF5350",
+      "onError": "#410002",
+      "info": "#29B6F6",
+      "onInfo": "#003333",
+      "border": "#2D2F2A",
+      "borderStrong": "#4A4C46",
+      "divider": "#2D2F2A"
+    }
+  },
+  "typography": {
+    "displayFontFamily": "Plus Jakarta Sans",
+    "textFontFamily": "Geist",
+    "scale": {
+      "sm": 12,
+      "base": 14,
+      "lg": 16,
+      "xl": 20,
+      "2xl": 24
+    }
+  },
+  "spacing": {
+    "rule": "Generous touch zones (48x48pt min) for fat-finger prevention in the field. Lower-third heavy navigation.",
+    "xs": 4,
+    "sm": 8,
+    "md": 12,
+    "lg": 16,
+    "xl": 24,
+    "2xl": 32,
+    "3xl": 48
+  },
+  "radius_tokens": {
+    "sm": 6,
+    "md": 12,
+    "lg": 20,
+    "pill": 999
+  },
+  "shadow_tier": 1,
+  "navigation": "bottom_tabs",
+  "icon_set": "MaterialCommunityIcons",
+  "glassmorphism": {
+    "enabled": true,
+    "do's": [
+      "Use frosted glass on the bottom tab bar and sticky headers to keep the scrolling catalog context visible.",
+      "Use glass overlay on hero feature cards over the corn field backdrop.",
+      "Use glass for the FAB (Floating Action Button) for AI Vega chat."
+    ],
+    "dont's": [
+      "Do not use glass on dense data tables in the seller or admin dashboards.",
+      "Do not use blur over text inputs or critical delivery codes."
+    ]
+  },
+  "platform_libraries": {
+    "glass": {
+      "ios": "expo-glass-effect",
+      "android": "expo-blur",
+      "low_end_android_fallback": "solid surfaceSecondary"
+    },
+    "image": "expo-image",
+    "blur": "expo-blur",
+    "bottom_sheet": "@gorhom/bottom-sheet",
+    "animation": "react-native-reanimated",
+    "gesture": "react-native-gesture-handler"
+  },
+  "screens": [
+    {
+      "name": "Splash",
+      "purpose": "Brand presentation with UP Store logo and earthy gradient.",
+      "states": {
+        "loading": "Brand logo centered, glowing subtle animation.",
+        "empty": null,
+        "error": null
+      },
+      "layout": "Full bleed linear gradient (brandPrimary to brandTertiary). Centered UP Store typography."
+    },
+    {
+      "name": "Home (Inicio)",
+      "purpose": "Telescoping dashboard starting with essential market metrics, weather, and top product categories.",
+      "states": {
+        "loading": "Skeleton loaders for cards and weather.",
+        "empty": "No items nearby. Graphic: empty basket.",
+        "error": "Offline mode indicator. 'Connection lost, showing cached market data.'"
+      },
+      "layout": "Glass header. Hero card (corn field background) showing market insights or top harvest. Horizontal scrolling category pills. 2-column grid for top products."
+    },
+    {
+      "name": "Catálogo",
+      "purpose": "Advanced agricultural marketplace browsing with smart search and filter by soil/crop type.",
+      "states": {
+        "loading": "Spinner centered in the product grid.",
+        "empty": "Illustration of an empty field. 'No products found for this filter.'",
+        "error": "Retry button over an error message."
+      },
+      "layout": "Sticky search bar and segmented control filters at the top. Single column wide cards for high detail or 2-column grid for high density. Bottom sticky FAB for Comparator or Vega AI."
+    },
+    {
+      "name": "Detalle Producto",
+      "purpose": "Deep dive into product (seeds/tractors) with gallery, seller rating, and Add to Cart action.",
+      "states": {
+        "loading": "Skeleton for image and text.",
+        "empty": "Product unavailable.",
+        "error": "Error loading product data."
+      },
+      "layout": "Large hero image gallery at the top with gradient scrim. Title and seller info. Sticky 'Add to Cart' button at the bottom of the screen (thumb-zone)."
+    },
+    {
+      "name": "Chat IA Vega",
+      "purpose": "Agronomist AI assistant giving tailored advice on seeds, weather, and pests.",
+      "states": {
+        "loading": "Vega is typing...",
+        "empty": "Suggested prompt chips: 'What fertilizer for tomatoes?', 'Weather next week'.",
+        "error": "Vega is offline."
+      },
+      "layout": "Chat interface. Dark tech/green abstract background with heavy blur. Message bubbles. Sticky input at the bottom."
+    },
+    {
+      "name": "Necesario / Pedidos",
+      "purpose": "Cart, saved items, and live order tracking with delivery validation code.",
+      "states": {
+        "loading": "Loading orders...",
+        "empty": "Empty cart icon. 'Your cart is as empty as a winter field.'",
+        "error": "Failed to load orders."
+      },
+      "layout": "Segmented control (Necesario | Pedidos). List rows for items. For orders, clear status badges (Pendiente, Enviado, etc.) and large typography for the unique delivery code."
+    },
+    {
+      "name": "Dashboard Vendedor",
+      "purpose": "Command center for sellers to manage inventory, sales, and chats.",
+      "states": {
+        "loading": "Loading stats...",
+        "empty": "No sales yet.",
+        "error": "Failed to sync sales data."
+      },
+      "layout": "High-density grayscale-first hierarchy for stats. Large numeric counters for profit/loss. List of pending orders."
+    }
+  ],
+  "images": {
+    "hero_corn": {
+      "url": "https://images.unsplash.com/photo-1633509966230-1f2d8801105b?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1MTN8MHwxfHNlYXJjaHwzfHxtZXhpY2FuJTIwYWdyaWN1bHR1cmUlMjBjb3JuJTIwZmllbGQlMjBzdW58ZW58MHx8fHwxNzgxOTg4Njk1fDA&ixlib=rb-4.1.0&q=85",
+      "dark": "https://images.unsplash.com/photo-1637667239648-1b137048911f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1MTN8MHwxfHNlYXJjaHwyfHxtZXhpY2FuJTIwYWdyaWN1bHR1cmUlMjBjb3JuJTIwZmllbGQlMjBzdW58ZW58MHx8fHwxNzgxOTg4Njk1fDA&ixlib=rb-4.1.0&q=85",
+      "alt": "Mexican agriculture corn field at sunset"
+    },
+    "product_tomatoes": {
+      "url": "https://images.pexels.com/photos/19689779/pexels-photo-19689779.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "alt": "Fresh cherry tomatoes in a basket"
+    },
+    "product_tractor": {
+      "url": "https://images.pexels.com/photos/29465456/pexels-photo-29465456.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "alt": "Green farming tractor"
+    },
+    "product_seeds": {
+      "url": "https://images.pexels.com/photos/32938346/pexels-photo-32938346.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "alt": "Farmer sowing seeds"
+    },
+    "product_beans": {
+      "url": "https://images.pexels.com/photos/3963207/pexels-photo-3963207.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "alt": "Harvested frijol beans"
+    },
+    "ai_vega_background": {
+      "url": "https://images.unsplash.com/photo-1744640326166-433469d102f2?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NjZ8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMGdyZWVuJTIwdGVjaG5vbG9neSUyMGFpJTIwYm90fGVufDB8fHx8MTc4MTk4ODcwMHww&ixlib=rb-4.1.0&q=85",
+      "dark": "https://images.unsplash.com/photo-1744640326166-433469d102f2?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NjZ8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMGdyZWVuJTIwdGVjaG5vbG9neSUyMGFpJTIwYm90fGVufDB8fHx8MTc4MTk4ODcwMHww&ixlib=rb-4.1.0&q=85",
+      "alt": "Abstract green AI technology chip"
+    }
+  },
+  "haptics": {
+    "tab_press": "light",
+    "add_to_cart": "medium",
+    "order_status_change": "success",
+    "vega_message_received": "light",
+    "error_action": "error"
+  },
+  "instructions_to_main_agent": [
+    "Use standard Tabs or NativeTabs for iOS 26+ with max 4 tabs (Inicio, Catálogo, Necesario/Pedidos, Perfil).",
+    "Follow 'Fat-Fighter Typography' principles: ensure text is large and readable under direct sunlight. Minimum touch targets should be 48x48pt.",
+    "Implement the 'Telescoping UI' concept on the Home screen: start with essential metrics and expand to detailed categories.",
+    "Ensure 'Add to Cart' and critical checkout buttons are sticky at the bottom of the screen (lower-third thumb zone).",
+    "Use the provided Mexican agricultural images (corn, tomatoes, tractors, beans) for mock data in the catalog.",
+    "Apply gradient-to-dark scrims over all background images (like the corn hero image) to guarantee text contrast.",
+    "Integrate a 'Grayscale-first hierarchy' for the Seller/Admin dashboard screens where data metrics lead the design."
+  ]
+}
